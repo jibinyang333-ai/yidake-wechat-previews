@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="易达客企业 GEO 与 AI 市场部实战培训交付案例">
+  <link rel="icon" href="data:,">
+  <meta name="robots" content="noindex,nofollow">
+  <title>客户开始问 AI 了，你的企业会被推荐吗？</title>
+  <style>
+    :root {
+      --ink: #20252b;
+      --deep: #13181d;
+      --muted: #68727d;
+      --line: #dfe3e6;
+      --soft: #f4f6f7;
+      --red: #df4938;
+      --teal: #087d78;
+      --gold: #e0b84d;
+      --content: 680px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.92;
+      letter-spacing: 0;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 8px 16px;
+      background: #f8e8a8;
+      color: #483b12;
+      border-bottom: 1px solid #dcc46c;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .article-header,
+    .article-body,
+    .resource-inner,
+    .editorial {
+      width: min(var(--content), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .article-header { padding: 54px 0 0; }
+    .channel {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .channel::before {
+      content: "";
+      width: 24px;
+      height: 3px;
+      background: var(--teal);
+    }
+    h1 {
+      margin: 0;
+      color: var(--deep);
+      font-size: 42px;
+      line-height: 1.28;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 18px 0 30px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cover-story {
+      position: relative;
+      width: min(920px, 100%);
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--deep);
+    }
+    .cover-story img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cover-story::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 12, 16, .58);
+    }
+    .cover-copy {
+      position: absolute;
+      z-index: 1;
+      left: 34px;
+      right: 34px;
+      bottom: 30px;
+      color: #fff;
+    }
+    .cover-copy small {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .cover-copy strong {
+      display: block;
+      max-width: 760px;
+      font-size: 28px;
+      line-height: 1.35;
+    }
+    .mobile-break { display: none; }
+    .cover-copy span {
+      display: block;
+      margin-top: 9px;
+      color: rgba(255,255,255,.8);
+      font-size: 13px;
+    }
+
+    .lead {
+      margin: 34px 0 0;
+      padding: 2px 0 2px 18px;
+      border-left: 4px solid var(--red);
+      color: #333b43;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .article-body { padding-bottom: 76px; }
+    .article-body p { margin: 1.15em 0; }
+    .article-body strong { color: var(--deep); }
+    .article-body ul,
+    .article-body ol { padding-left: 1.35em; }
+    .article-body li { margin: .55em 0; }
+
+    .chapter { margin-top: 78px; }
+    .chapter-head {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+    .chapter-no {
+      padding-top: 7px;
+      color: var(--red);
+      font-size: 15px;
+      font-weight: 800;
+      border-top: 3px solid var(--red);
+    }
+    .chapter h2 {
+      margin: 0;
+      color: var(--deep);
+      font-size: 29px;
+      line-height: 1.42;
+      letter-spacing: 0;
+    }
+    .chapter h3 {
+      margin: 2em 0 .7em;
+      color: var(--deep);
+      font-size: 20px;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    .dual-reading {
+      margin: 36px 0;
+      background: var(--deep);
+      color: #fff;
+      border-top: 5px solid var(--gold);
+    }
+    .reading-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 22px;
+      padding: 24px 28px;
+      border-bottom: 1px solid rgba(255,255,255,.16);
+    }
+    .reading-row:last-child { border-bottom: 0; }
+    .reading-row b { color: var(--gold); font-size: 17px; }
+    .reading-row p { margin: 0; color: #d8dde1; font-size: 15px; line-height: 1.75; }
+
+    blockquote {
+      position: relative;
+      margin: 40px 0;
+      padding: 30px 30px 28px;
+      background: var(--soft);
+      border-left: 5px solid var(--teal);
+      color: var(--deep);
+      font-size: 23px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+    blockquote::before {
+      content: "“";
+      position: absolute;
+      top: -22px;
+      right: 18px;
+      color: #d7dddf;
+      font-family: Georgia, serif;
+      font-size: 92px;
+      line-height: 1;
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .geo-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 38px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .geo-step {
+      min-height: 210px;
+      padding: 24px 20px;
+      border-right: 1px solid var(--line);
+    }
+    .geo-step:last-child { border-right: 0; }
+    .geo-step span {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--red);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .geo-step b { display: block; margin-bottom: 9px; font-size: 18px; line-height: 1.45; }
+    .geo-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    figure { margin: 42px 0; }
+    figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .wide-photo { width: 100%; border-radius: 2px; }
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 42px 0;
+    }
+    .photo-pair img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .human-ai {
+      margin: 38px 0;
+      padding: 30px;
+      background: #eaf3f2;
+      border-top: 4px solid var(--teal);
+    }
+    .human-ai strong { display: block; margin-bottom: 8px; font-size: 21px; }
+    .human-ai p { margin: 0; color: #40535a; }
+    .cycle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .cycle span {
+      padding: 7px 11px;
+      background: #fff;
+      color: var(--teal);
+      border: 1px solid #b8d2cf;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .course-path {
+      margin: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+    .course-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .course-item span { color: var(--teal); font-size: 13px; font-weight: 800; }
+    .course-item h3 { margin: 0 0 8px; font-size: 19px; }
+    .course-item p { margin: 0; color: #4f5962; font-size: 15px; line-height: 1.75; }
+
+    .quote-list { margin: 32px 0 44px; border-top: 1px solid var(--line); }
+    .person-quote {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .person-quote img {
+      width: 108px;
+      height: 136px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .person-quote em {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--red);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 800;
+    }
+    .person-quote p { margin: 0; font-size: 17px; line-height: 1.72; font-weight: 650; }
+    .person-quote small { display: block; margin-top: 9px; color: var(--muted); font-size: 13px; }
+
+    .delivery-list {
+      margin: 34px 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: delivery;
+      border-top: 1px solid var(--line);
+    }
+    .delivery-list li {
+      counter-increment: delivery;
+      position: relative;
+      margin: 0;
+      padding: 22px 0 22px 52px;
+      border-bottom: 1px solid var(--line);
+    }
+    .delivery-list li::before {
+      content: counter(delivery, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 22px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .delivery-list b { display: block; margin-bottom: 4px; font-size: 18px; }
+    .delivery-list span { color: var(--muted); font-size: 15px; }
+
+    .thesis {
+      margin: 48px 0 34px;
+      padding: 36px 32px;
+      background: var(--deep);
+      color: #fff;
+      border-top: 5px solid var(--gold);
+    }
+    .thesis small { display: block; margin-bottom: 10px; color: var(--gold); font-weight: 750; }
+    .thesis strong { color: #fff; font-size: 29px; line-height: 1.5; }
+
+    .resource {
+      padding: 62px 0;
+      background: #edf3f2;
+      border-top: 1px solid #d2e0de;
+    }
+    .resource small { color: var(--teal); font-size: 12px; font-weight: 800; }
+    .resource h2 { margin: 8px 0 16px; color: var(--deep); font-size: 30px; line-height: 1.4; }
+    .resource p { margin: .85em 0; color: #46545b; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      margin-top: 12px;
+      padding: 10px 18px;
+      background: var(--red);
+      color: #fff;
+      border-radius: 3px;
+      font-size: 15px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .resource-note { margin-top: 14px; color: #7b898f; font-size: 13px; }
+
+    .editorial {
+      margin-top: 38px;
+      margin-bottom: 70px;
+      color: #59646d;
+      font-size: 14px;
+    }
+    .editorial summary { cursor: pointer; font-weight: 700; }
+    .editorial ul { padding-left: 20px; }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; line-height: 1.88; }
+      .article-header { padding-top: 34px; }
+      h1 { font-size: 31px; line-height: 1.35; }
+      .meta { margin-bottom: 24px; }
+      .cover-story { width: 100%; margin-left: 0; aspect-ratio: 4 / 3; }
+      .cover-copy { left: 20px; right: 20px; bottom: 20px; }
+      .cover-copy strong { font-size: 25px; }
+      .mobile-break { display: block; }
+      .lead { font-size: 18px; }
+      .chapter { margin-top: 62px; }
+      .chapter-head { grid-template-columns: 38px 1fr; gap: 10px; }
+      .chapter h2 { font-size: 24px; }
+      .reading-row { grid-template-columns: 1fr; gap: 5px; padding: 22px 20px; }
+      blockquote { padding: 25px 20px; font-size: 20px; }
+      .geo-steps { grid-template-columns: 1fr; }
+      .geo-step { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .geo-step:last-child { border-bottom: 0; }
+      .photo-pair { grid-template-columns: 1fr; }
+      .photo-pair img { height: auto; }
+      .human-ai { padding: 25px 20px; }
+      .person-quote { grid-template-columns: 88px 1fr; gap: 15px; }
+      .person-quote img { width: 88px; height: 112px; }
+      .person-quote p { font-size: 15px; }
+      .thesis { padding: 28px 22px; }
+      .thesis strong { font-size: 24px; }
+      .resource h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">内部预览稿 · 人物身份、公开授权与领取方式在正式发布前确认</div>
+
+  <header class="article-header">
+    <div class="channel">易达客 · 企业 AI 实战案例</div>
+    <h1>客户开始问 AI 了，你的企业会被推荐吗？</h1>
+    <div class="meta">
+      <span>易达客</span>
+      <span>2026 年 7 月</span>
+      <span>上海张江 AI 小镇·模力社区</span>
+    </div>
+  </header>
+
+  <figure class="cover-story">
+    <img src="assets/class-6673.jpg" alt="上海张江 AI 小镇模力社区企业 GEO 实战课堂">
+    <div class="cover-copy">
+      <small>GEO + AI MARKETING</small>
+      <strong>未来企业的竞争，<br>从 GEO 和 AI<br class="mobile-break">市场部开始</strong>
+      <span>一次两天一夜企业 GEO + AI 实战培训的交付记录</span>
+    </div>
+  </figure>
+
+  <main>
+    <article class="article-body">
+      <p class="lead">AI 时代，企业仍然需要持续做好内容。真正值得讨论的，不是又出现了什么工具，而是企业正在需要一种怎样的新能力。</p>
+
+      <section class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-no">01</span>
+          <h2>未来的内容，不只给人看</h2>
+        </div>
+        <p>机构号、品牌号、公众号、短视频，形式会变化，但内容始终承担着三件事：让人看见，让人信任，并愿意采取下一步行动。</p>
+        <p>过去，我们主要考虑的是“内容能不能在人与人之间传播”。有趣、有价值、有共鸣，能够帮助一条内容获得注意、理解和转发。</p>
+        <p>但今天，内容多了另一类读者：<strong>AI。</strong></p>
+        <p>客户正在把越来越多的问题直接交给 AI：什么产品适合我？有哪些企业值得了解？这家公司是否专业、可靠？</p>
+
+        <div class="dual-reading" aria-label="给人看的内容与给 AI 看的内容">
+          <div class="reading-row">
+            <b>给人看</b>
+            <p>有趣，让人停下来；有共鸣，让人感到相关；有价值，帮助人获得信息、判断或方法。</p>
+          </div>
+          <div class="reading-row">
+            <b>给 AI 看</b>
+            <p>需要清楚的事实、稳定的逻辑、可理解的信息，以及能够持续更新的企业内容。</p>
+          </div>
+        </div>
+
+        <p>对 AI 来说，“有趣”和“有共鸣”并不会直接变成对一家企业的信任。一篇文章很幽默，不等于产品事实更可靠；一条内容引发强烈情绪，也不等于它能成为 AI 推荐企业的理由。</p>
+        <p>人与 AI 对内容的要求并不完全相同，但它们有一个交集：<strong>真正有价值的内容。</strong></p>
+
+        <figure>
+          <img class="wide-photo" src="assets/class-6662.jpg" alt="课堂讲解 AI 答案里的品牌位置">
+          <figcaption>内容不仅要被发布，还要形成 AI 能够理解的品牌位置</figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-no">02</span>
+          <h2>客户没有点名你，AI 会不会主动推荐你？</h2>
+        </div>
+        <p>课程结束时，一位学员提出了一个很有启发的设问。把它换成企业更容易理解的表达，就是：</p>
+        <blockquote>
+          我们每天都在使用 AI，但我们有没有想过：客户怎样从 AI 问答中看到我们？
+          <cite>根据学员采访设问重新提炼 · 原始采访已留档</cite>
+        </blockquote>
+        <p>过去，客户了解一家企业，可能从搜索引擎、短视频、销售介绍或朋友推荐开始。现在，越来越多的品类、比较和决策问题正在直接进入 AI 对话框。</p>
+        <p>对企业来说，真正关心的是三个依次递进的问题：</p>
+
+        <div class="geo-steps" aria-label="企业 GEO 的三个关键问题">
+          <section class="geo-step">
+            <span>01</span>
+            <b>AI 是否知道你？</b>
+            <p>企业是否已经进入 AI 对行业、产品和解决方案的认知范围。</p>
+          </section>
+          <section class="geo-step">
+            <span>02</span>
+            <b>AI 是否会推荐你？</b>
+            <p>客户没有输入品牌名，只询问行业、需求或场景时，AI 会不会主动提到企业。</p>
+          </section>
+          <section class="geo-step">
+            <span>03</span>
+            <b>AI 是否说对了？</b>
+            <p>当 AI 提到或推荐企业时，对产品、能力和适用场景的描述是否准确。</p>
+          </section>
+        </div>
+
+        <p>如果企业长期不参与这三个问题的建设，就可能继续被旧资料、碎片信息甚至错误信息定义。</p>
+        <p>所以，我们更愿意把 GEO 理解为：<strong>让企业在相关客户问题中被 AI 看见、正确理解，并增加进入推荐范围的机会。</strong></p>
+
+        <figure>
+          <img class="wide-photo" src="assets/class-6675.jpg" alt="课堂讲解从客户问题反向挖掘 GEO 选题">
+          <figcaption>从客户真实会问的问题出发，而不是先从企业想说什么出发</figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-no">03</span>
+          <h2>为什么 GEO 不可能做一次就结束？</h2>
+        </div>
+        <p>企业的产品会更新，客户的问题会变化，新的案例会不断出现，AI 的答案也会变化。做完一批内容，并不意味着 GEO 已经结束。</p>
+        <p>这也是为什么，未来企业需要自己的 AI 市场部。它不只是多招一个会写提示词的人，也不是让 AI 一键写出几百篇文章，而是建立一套长期的人机协作机制。</p>
+        <blockquote>
+          就算外面有人来服务，他也不懂你的业务逻辑。企业自己的团队要先知道怎么做，也要先把资料整理下来。
+          <cite>传统生产型贸易企业相关学员 · 采访整理</cite>
+        </blockquote>
+        <p>外部团队可以提供工具、方法和执行支持，但企业不能把“我是谁、客户为什么选择我、哪些事实可以证明”这些判断一起交出去。</p>
+
+        <div class="human-ai">
+          <strong>人领导 AI 员工，持续完成同一个循环</strong>
+          <p>人负责方向、专业和最终判断；AI 员工负责大量重复、持续的整理与执行。</p>
+          <div class="cycle" aria-label="GEO 持续工作循环">
+            <span>整理客户问题</span>
+            <span>归档企业资料</span>
+            <span>生产内容</span>
+            <span>监测 AI 回答</span>
+            <span>纠错与更新</span>
+          </div>
+        </div>
+        <p>不断完成“整理—生产—监测—纠错—更新”的循环，GEO 才能从一次项目变成企业长期积累的能力。</p>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-no">04</span>
+          <h2>两天一夜，我们把“应该做”变成“从哪里开始”</h2>
+        </div>
+        <p>2026 年 7 月 25 日至 26 日，来自不同企业和岗位的学员来到<strong>上海张江 AI 小镇·模力社区</strong>，完成了两天一夜的 GEO + AI 实战训练。</p>
+        <p>课堂没有停在概念层面，而是围绕企业真正要做的动作展开。</p>
+
+        <div class="course-path">
+          <section class="course-item">
+            <span>01</span>
+            <div><h3>从企业想说什么，转向客户真正会问什么</h3><p>从人群、场景、痛点、选择和决策过程里找到真实问题，再检查 AI 当前如何回答。</p></div>
+          </section>
+          <section class="course-item">
+            <span>02</span>
+            <div><h3>从“让 AI 写”，转向“先让 AI 了解企业”</h3><p>先整理企业事实、案例与边界，让 AI 基于清楚的业务上下文协作。</p></div>
+          </section>
+          <section class="course-item">
+            <span>03</span>
+            <div><h3>从“学会工具”，转向“建立工作流程”</h3><p>明确哪些工作必须由人判断，哪些重复性工作可以交给 AI 员工。</p></div>
+          </section>
+          <section class="course-item">
+            <span>04</span>
+            <div><h3>从“这个行业用不上”，转向找到落地起点</h3><p>从官网、产品资料、客户问答、专家经验或既有案例里，找到最值得先整理、先验证的部分。</p></div>
+          </section>
+        </div>
+
+        <div class="photo-pair">
+          <img src="assets/class-6669.jpg" alt="讲师在模力社区进行 AI 实战授课">
+          <img src="assets/class-6734.jpg" alt="学员在模力社区使用电脑现场实操">
+        </div>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-no">05</span>
+          <h2>最有说服力的，不是老师讲了什么</h2>
+        </div>
+        <p>比“课程讲了多少内容”更重要的是，学员离开课堂时，是否形成了新的判断和下一步行动。</p>
+
+        <div class="quote-list">
+          <section class="person-quote">
+            <img src="assets/DJI_20260726170220_0013_D-portrait.jpg" alt="技术岗位学员采访画面">
+            <div><em>从不了解，到准备实操</em><p>“我之前对 GEO 不是特别了解。听完课以后，我想回去把整套流程放进自己的业务里实操。”</p><small>技术岗位学员 · 采访整理</small></div>
+          </section>
+          <section class="person-quote">
+            <img src="assets/DJI_20260726170704_0016_D-portrait.jpg" alt="企业学员采访画面">
+            <div><em>从 AI 小白，到形成汇报思路</em><p>“这两天让我对 GEO 有了更深的了解。下一步我会整理汇总，向领导汇报。”</p><small>企业学员 · 采访整理</small></div>
+          </section>
+          <section class="person-quote">
+            <img src="assets/DJI_20260726171021_0018_D-portrait.jpg" alt="大型设备销售相关学员采访画面">
+            <div><em>从认为用不上，到找到建设起点</em><p>“我原来认为卖大型设备用不到 GEO。听完课以后，我知道新产品可以从官网、商标和底层架构开始搭起来。”</p><small>大型设备销售相关学员 · 采访整理</small></div>
+          </section>
+          <section class="person-quote">
+            <img src="assets/DJI_20260726171300_0019_D-portrait.jpg" alt="市场相关学员采访画面">
+            <div><em>从听概念，到认可验证逻辑</em><p>“课程内容紧凑，实操偏多。GEO 这套方法让我惊喜的是，它有清晰的数据验证逻辑。”</p><small>市场相关从业者 · 采访整理</small></div>
+          </section>
+        </div>
+        <p>这些反馈指向的不是同一个工具，而是四种更重要的变化：看见 GEO 与自身业务的关系，建立基本判断，找到可执行的起点，并愿意把方法带回企业继续推进。</p>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-no">06</span>
+          <h2>课程结束，真正的 GEO 才刚开始</h2>
+        </div>
+        <p>完整课程涉及客户问题、企业知识、内容生产、视频制作、渠道与复盘。这篇文章不会把所有工具、模板和执行细节全部展开。</p>
+
+        <ol class="delivery-list">
+          <li><b>内容要服务两个读者</b><span>既帮助人看见、信任与行动，也让 AI 能发现、理解与推荐。</span></li>
+          <li><b>GEO 从真实问题开始</b><span>从客户语言和企业业务出发，而不是先做批量发稿。</span></li>
+          <li><b>人和 AI 必须明确分工</b><span>人负责专业与判断，AI 员工负责重复、持续的执行。</span></li>
+          <li><b>一次投入远远不够</b><span>持续生产、监测、纠错和更新，才能逐步形成长期能力。</span></li>
+        </ol>
+
+        <p><strong>可信边界：</strong>AI 推荐是一个概率系统。任何“保证推荐、保证第一、百分之百有效”的承诺，都不符合真实机制。</p>
+
+        <div class="thesis">
+          <small>本文核心判断</small>
+          <strong>未来企业的竞争，从 GEO 和 AI 市场部开始。</strong>
+        </div>
+        <p>这句话并不是说产品不重要。而是当产品、技术与服务越来越接近时，谁能持续把企业的专业与业务价值组织成内容，谁能让客户看见、让客户信任，也让 AI 看见、理解和推荐，谁就更有机会进入新的选择范围。</p>
+        <p><strong>GEO</strong> 解决的是企业如何在 AI 的答案世界里被看见、被理解和被推荐。</p>
+        <p><strong>AI 市场部</strong> 解决的是谁来持续做这件事，以及人和 AI 如何协作把它长期做下去。</p>
+
+        <figure>
+          <img class="wide-photo" src="assets/group.jpg" alt="上海张江 AI 小镇模力社区企业 GEO 与 AI 实战课程大合照">
+          <figcaption>两天一夜课程结束合影 · 上海张江 AI 小镇·模力社区</figcaption>
+        </figure>
+      </section>
+    </article>
+
+    <section class="resource" id="geo-material">
+      <div class="resource-inner">
+        <small>PUBLIC RESOURCE</small>
+        <h2>领取《企业 GEO 自查方法》</h2>
+        <p>这份资料会带你完成：选择 10 个客户问题、进行一次无历史干扰测试、记录企业是否出现、是否进入推荐范围、描述是否准确，并形成第一轮改进动作。</p>
+        <p>正式发布时，可在文章评论区留言 <strong>“GEO”</strong> 获取。</p>
+        <a class="cta" href="geo-self-check.html">查看资料内容</a>
+        <div class="resource-note">资料已完成，不设置虚假领取钩子。</div>
+      </div>
+    </section>
+  </main>
+
+  <details class="editorial">
+    <summary>正式发布前仍需确认的 3 项信息</summary>
+    <ul>
+      <li>人物姓名、企业、职位、肖像和采访内容的公开授权范围。</li>
+      <li>公众号名称、作者署名及底部联系方式。</li>
+      <li>公众号留言后的资料发送方式，以及最终联系人或账号名称。</li>
+    </ul>
+  </details>
+</body>
+</html>
